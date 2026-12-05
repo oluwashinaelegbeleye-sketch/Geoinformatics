@@ -1,0 +1,13 @@
+services:
+  tutor-bot:
+    build: .
+    container_name: survey-geoinformatics-tutor
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - wa_auth:/app/auth
+
+volumes:
+  wa_auth:
